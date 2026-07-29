@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-07-30T09:00:00+07:00",
+  "datasets": [
+    {
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.raw.customer_events,PROD)",
+      "name": "prod.raw.customer_events",
+      "platform": "snowflake",
+      "owner": "growth-data@company.test",
+      "freshness_minutes": 18,
+      "freshness_sla_minutes": 60,
+      "tags": ["source", "pii"],
+      "schema": [
+        {"field": "customer_id", "type": "string", "nullable": false, "pii": false},
+        {"field": "email", "type": "string", "nullable": false, "pii": true},
+        {"field": "event_name", "type": "string", "nullable": false, "pii": false},
+        {"field": "event_ts", "type": "timestamp", "nullable": false, "pii": false}
+      ],
+      "upstreams": []
+    },
+    {
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)",
+      "name": "prod.analytics.customer_360",
+      "platform": "snowflake",
+      "owner": "analytics-platform@company.test",
+      "freshness_minutes": 145,
+      "freshness_sla_minutes": 60,
+      "tags": ["gold", "pii"],
+      "schema": [
+        {"field": "customer_id", "type": "string", "nullable": false, "pii": false},
+        {"field": "email", "type": "string", "nullable": true, "pii": true},
+        {"field": "ltv", "type": "decimal", "nullable": true, "pii": false},
+        {"field": "risk_segment", "type": "string", "nullable": true, "pii": false}
+      ],
+      "upstreams": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.raw.customer_events,PROD)",
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.raw.billing_events,PROD)"
+      ]
+    },
+    {
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.raw.billing_events,PROD)",
+      "name": "prod.raw.billing_events",
+      "platform": "snowflake",
+      "owner": null,
+      "freshness_minutes": 210,
+      "freshness_sla_minutes": 45,
+      "tags": ["source", "finance"],
+      "schema": [
+        {"field": "customer_id", "type": "string", "nullable": false, "pii": false},
+        {"field": "invoice_total", "type": "decimal", "nullable": false, "pii": false},
+        {"field": "card_last4", "type": "string", "nullable": true, "pii": true},
+        {"field": "paid_at", "type": "timestamp", "nullable": true, "pii": false}
+      ],
+      "upstreams": []
+    },
+    {
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:looker,exec.revenue_dashboard,PROD)",
+      "name": "exec.revenue_dashboard",
+      "platform": "looker",
+      "owner": "revops@company.test",
+      "freshness_minutes": 145,
+      "freshness_sla_minutes": 120,
+      "tags": ["public", "executive"],
+      "schema": [
+        {"field": "customer_id", "type": "string", "nullable": false, "pii": false},
+        {"field": "email", "type": "string", "nullable": true, "pii": true},
+        {"field": "ltv", "type": "decimal", "nullable": true, "pii": false}
+      ],
+      "upstreams": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)"
+      ]
+    },
+    {
+      "urn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.ml.churn_features,PROD)",
+      "name": "prod.ml.churn_features",
+      "platform": "snowflake",
+      "owner": "ml-platform@company.test",
+      "freshness_minutes": 145,
+      "freshness_sla_minutes": 90,
+      "tags": ["ml", "features"],
+      "schema": [
+        {"field": "customer_id", "type": "string", "nullable": false, "pii": false},
+        {"field": "days_since_payment", "type": "int", "nullable": true, "pii": false},
+        {"field": "event_count_7d", "type": "int", "nullable": true, "pii": false}
+      ],
+      "upstreams": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)"
+      ]
+    }
+  ]
+}

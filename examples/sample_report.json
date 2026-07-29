@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-07-30T09:00:00+07:00",
+  "dataset_count": 5,
+  "finding_count": 6,
+  "findings": [
+    {
+      "severity": "critical",
+      "title": "PII may be exposed in a public analytics asset",
+      "dataset": "exec.revenue_dashboard",
+      "reason": "PII fields are present on a public or BI-facing asset. Upstream PII sources: prod.analytics.customer_360. Fields: email.",
+      "impact": [],
+      "recommendation": "Mask or remove PII fields, restrict access, then record the remediation note in DataHub."
+    },
+    {
+      "severity": "critical",
+      "title": "Freshness SLA breach",
+      "dataset": "prod.raw.billing_events",
+      "reason": "Freshness is 210 minutes against a 45 minute SLA.",
+      "impact": [
+        "exec.revenue_dashboard",
+        "prod.analytics.customer_360",
+        "prod.ml.churn_features"
+      ],
+      "recommendation": "Pause dependent releases, backfill the source, and write the incident note back to DataHub."
+    },
+    {
+      "severity": "high",
+      "title": "Freshness SLA breach",
+      "dataset": "prod.analytics.customer_360",
+      "reason": "Freshness is 145 minutes against a 60 minute SLA.",
+      "impact": [
+        "exec.revenue_dashboard",
+        "prod.ml.churn_features"
+      ],
+      "recommendation": "Pause dependent releases, backfill the source, and write the incident note back to DataHub."
+    },
+    {
+      "severity": "high",
+      "title": "Dataset has no accountable owner",
+      "dataset": "prod.raw.billing_events",
+      "reason": "Owner is missing, so incidents and schema questions cannot be routed reliably.",
+      "impact": [
+        "exec.revenue_dashboard",
+        "prod.analytics.customer_360",
+        "prod.ml.churn_features"
+      ],
+      "recommendation": "Assign an owner in DataHub and add a steward contact before approving downstream changes."
+    },
+    {
+      "severity": "medium",
+      "title": "Freshness SLA breach",
+      "dataset": "exec.revenue_dashboard",
+      "reason": "Freshness is 145 minutes against a 120 minute SLA.",
+      "impact": [],
+      "recommendation": "Pause dependent releases, backfill the source, and write the incident note back to DataHub."
+    },
+    {
+      "severity": "medium",
+      "title": "Freshness SLA breach",
+      "dataset": "prod.ml.churn_features",
+      "reason": "Freshness is 145 minutes against a 90 minute SLA.",
+      "impact": [],
+      "recommendation": "Pause dependent releases, backfill the source, and write the incident note back to DataHub."
+    }
+  ],
+  "lineage_edges": [
+    {
+      "from": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.raw.customer_events,PROD)",
+      "to": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)"
+    },
+    {
+      "from": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.raw.billing_events,PROD)",
+      "to": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)"
+    },
+    {
+      "from": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)",
+      "to": "urn:li:dataset:(urn:li:dataPlatform:looker,exec.revenue_dashboard,PROD)"
+    },
+    {
+      "from": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.analytics.customer_360,PROD)",
+      "to": "urn:li:dataset:(urn:li:dataPlatform:snowflake,prod.ml.churn_features,PROD)"
+    }
+  ],
+  "summary": {
+    "critical": 2,
+    "high": 2,
+    "medium": 2,
+    "low": 0
+  }
+}
