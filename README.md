@@ -6,6 +6,8 @@ Challenge category: Agents That Do Real Work.
 
 The demo ships with sample metadata so judges can run it immediately. It also includes a DataHub GraphQL adapter that can read from a real DataHub GMS endpoint when `DATAHUB_GMS_URL` is configured.
 
+Live demo: https://aldorizona10-glitch.github.io/datahub-lineage-guard/
+
 ## Why it fits the hackathon
 
 - Uses DataHub-style context: datasets, schema fields, tags, owners, freshness, and lineage.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DataHub Lineage Guard</title>
+    <link rel="stylesheet" href="web/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">DataHub Agent Hackathon MVP</p>
+        <h1>Lineage Guard</h1>
+      </div>
+      <button id="refresh" type="button">Refresh Analysis</button>
+    </header>
+
+    <main>
+      <section class="metrics" aria-label="Risk summary">
+        <article>
+          <span id="dataset-count">0</span>
+          <p>Datasets scanned</p>
+        </article>
+        <article class="critical">
+          <span id="critical-count">0</span>
+          <p>Critical findings</p>
+        </article>
+        <article class="high">
+          <span id="high-count">0</span>
+          <p>High findings</p>
+        </article>
+        <article>
+          <span id="finding-count">0</span>
+          <p>Total findings</p>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Agent Findings</h2>
+            <p>Prioritized by severity and downstream blast radius.</p>
+          </div>
+          <div id="findings" class="findings"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Lineage Edges</h2>
+            <p>Context the agent uses before recommending action.</p>
+          </div>
+          <div id="lineage" class="lineage"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="web/app.js"></script>
+  </body>
+</html>

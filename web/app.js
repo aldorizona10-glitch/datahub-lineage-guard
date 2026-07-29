@@ -11,12 +11,30 @@ const fields = {
 async function loadReport() {
   fields.refresh.disabled = true;
   try {
-    const response = await fetch("/api/report");
-    const report = await response.json();
+    const report = await fetchReport();
     renderReport(report);
   } finally {
     fields.refresh.disabled = false;
   }
+}
+
+async function fetchReport() {
+  const candidates = ["api/report", "examples/sample_report.json", "../examples/sample_report.json"];
+  let lastError;
+
+  for (const url of candidates) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        return response.json();
+      }
+      lastError = new Error(`${url} returned ${response.status}`);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError;
 }
 
 function renderReport(report) {
